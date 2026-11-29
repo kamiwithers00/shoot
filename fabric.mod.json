@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "fallenleaves",
+	"version": "${version}",
+	"name": "Fallen Leaves",
+	"description": "Falling leaf particles drift on a soft wind, settle flat on the ground, can be pushed around, and float on water.",
+	"authors": ["You"],
+	"license": "MIT",
+	"environment": "client",
+	"mixins": [
+		{
+			"config": "fallenleaves.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25"
+	}
+}
