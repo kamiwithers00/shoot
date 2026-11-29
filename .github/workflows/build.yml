@@ -3,8 +3,12 @@ name: build
 on:
   push:
     branches: [main, master]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -34,10 +38,23 @@ jobs:
             gradle build --no-daemon
           fi
 
-      - name: Upload mod jar
+      - name: Pick the mod jar
+        run: |
+          mkdir -p dist
+          cp build/libs/*.jar dist/
+          rm -f dist/*-sources.jar
+          ls -l dist
+
+      - name: Upload mod jar (downloads as a zip from the Actions run page)
         uses: actions/upload-artifact@v4
         with:
           name: fallen-leaves
-          path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+          path: dist/*.jar
+
+      # Push a tag like v1.0.0 (or run the workflow manually) to get the plain .jar on the Releases page.
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.jar
+          generate_release_notes: true
